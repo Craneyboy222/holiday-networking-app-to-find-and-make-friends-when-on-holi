@@ -1,0 +1,1 @@
+/* Product seed data - Not applicable as there is no product table in the specification. */

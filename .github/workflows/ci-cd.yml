@@ -1,0 +1,30 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches:
+      - main
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+    - name: Install dependencies
+      run: npm install
+    - name: Run tests
+      run: npm test
+    - name: Build Docker image
+      run: docker build -t myrepo/frontend:latest ./frontend
+    - name: Push Docker image
+      run: docker push myrepo/frontend:latest
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+    - name: Deploy to Kubernetes
+      uses: actions-hub/kubectl@v1.1.0
+      with:
+        args: apply -f k8s/

@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-app-green
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprise-app-green
+  template:
+    metadata:
+      labels:
+        app: enterprise-app-green
+    spec:
+      containers:
+      - name: frontend
+        image: myrepo/frontend:green
+        ports:
+        - containerPort: 80
+      - name: backend
+        image: myrepo/backend:green
+        ports:
+        - containerPort: 3000
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1

@@ -1,0 +1,79 @@
+version: '3'
+services:
+  node-app:
+    image: node:14
+    environment:
+      - NODE_ENV=production
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: '0.5'
+          memory: 512M
+      restart_policy:
+        condition: on-failure
+    ports:
+      - '80:3000'
+    networks:
+      - webnet
+    depends_on:
+      - redis
+      - postgres
+
+  redis:
+    image: 'redis:alpine'
+    networks:
+      - webnet
+
+  postgres:
+    image: 'postgres:13'
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    networks:
+      - webnet
+
+networks:
+  webnet: {}
+
+# CDN and Load Balancer configuration
+cdn:
+  provider: 'cloudfront'
+  distribution:
+    enabled: true
+    origin:
+      domainName: 'example.com'
+    defaultCacheBehavior:
+      targetOriginId: 'myS3Origin'
+      forwardedValues:
+        queryString: false
+      viewerProtocolPolicy: 'redirect-to-https'
+loadBalancer:
+  type: 'application'
+  listeners:
+    - protocol: 'HTTP'
+      port: 80
+      defaultAction:
+        type: 'forward'
+        targetGroupArn: 'arn:aws:elasticloadbalancing:region:account-id:targetgroup/my-targets/1234567890abcdef'
+  healthCheck:
+    path: '/health'
+    interval: 30
+    timeout: 5
+    healthyThreshold: 3
+    unhealthyThreshold: 5
+
+# Performance Monitoring
+monitoring:
+  tools:
+    - name: 'Prometheus'
+      setup: 'docker-compose setup with node-exporter'
+    - name: 'Grafana'
+      setup: 'docker-compose setup with dashboards for response times and system metrics'
+
+# Example of performance testing scripts
+performanceTesting:
+  tool: 'k6'
+  script: 'scripts/loadTest.js'
+  thresholds:
+    http_req_duration: ['p(95)<500']

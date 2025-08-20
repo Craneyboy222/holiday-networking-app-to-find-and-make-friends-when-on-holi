@@ -1,0 +1,40 @@
+/* Utility styles */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.text-ellipsis {
+  @apply overflow-hidden whitespace-nowrap overflow-ellipsis;
+}
+
+.margin-auto {
+  @apply mx-auto;
+}
+
+.padding-responsive {
+  @apply p-4 sm:p-6 md:p-8;
+}
+
+.grid-cols-responsive {
+  @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4;
+}
+
+.text-primary {
+  @apply text-blue-600;
+}
+
+.bg-primary {
+  @apply bg-blue-600;
+}
+
+.text-secondary {
+  @apply text-gray-600;
+}
+
+.bg-secondary {
+  @apply bg-gray-100;
+}
+
+.border-primary {
+  @apply border-blue-600;
+}

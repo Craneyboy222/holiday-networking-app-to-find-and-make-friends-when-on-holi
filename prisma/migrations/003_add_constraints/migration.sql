@@ -1,0 +1,2 @@
+ALTER TABLE Users ADD CONSTRAINT chk_language_preference CHECK (language_preference IN ('en', 'es', 'fr', 'de', 'zh', 'ja'));
+ALTER TABLE Events ADD CONSTRAINT chk_event_date CHECK (event_date > CURRENT_TIMESTAMP);
